@@ -1,0 +1,75 @@
+class GuessGame {
+    field int secret;
+    field int guess;
+    field int tries;
+    field boolean won;
+
+   
+    constructor GuessGame new() {
+        let secret = 0;
+        let guess = 0;
+        let tries = 0;
+        let won = false;
+        return this;
+    }
+
+    
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+   
+    method void initSecret() {
+        var int seed;
+
+        do Output.printString("WELCOME TO THE NUMBER GUESSING GAME");
+        do Output.println();
+        do Output.printString("I WILL CHOOSE A SECRET NUMBER FROM 1 TO 100.");
+        do Output.println();
+        let seed = Keyboard.readInt("ENTER ANY SEED NUMBER: ");
+
+        let secret = (seed * 17) + 23;
+
+        while (secret > 100) {
+            let secret = secret - 100;
+        }
+
+        while (secret < 1) {
+            let secret = secret + 100;
+        }
+
+        return;
+    }
+
+   
+    method void run() {
+        do initSecret();
+
+        while (~won) {
+            let guess = Keyboard.readInt("ENTER YOUR GUESS (1-100): ");
+            let tries = tries + 1;
+
+            if (guess < secret) {
+                do Output.printString("TOO LOW");
+                do Output.println();
+            }
+
+            if (guess > secret) {
+                do Output.printString("TOO HIGH");
+                do Output.println();
+            }
+
+            if (guess = secret) {
+                let won = true;
+                do Output.printString("CORRECT! YOU GUESSED IT.");
+                do Output.println();
+                do Output.printString("NUMBER OF TRIES: ");
+                do Output.printInt(tries);
+                do Output.println();
+            }
+        }
+
+        return;
+    }
+}
